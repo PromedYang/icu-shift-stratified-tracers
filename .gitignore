@@ -1,0 +1,27 @@
+# PhysioNet / eICU-CRD patient data (NEVER commit)
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.db
+*patientunitstayid*
+*clinician_audit*.csv
+*clinician_gold*.csv
+*blind_form*.csv
+
+# Local outputs
+outputs/
+figures_final/
+*.png
+*.pdf
+*.docx
+
+# Python & environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db

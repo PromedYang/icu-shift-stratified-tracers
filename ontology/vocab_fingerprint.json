@@ -1,0 +1,7 @@
+{
+  "medication_rows": 2518,
+  "infusion_rows": 178,
+  "medication_unique_drugnames": 157,
+  "infusion_unique_drugnames": 178,
+  "source": "eICU-CRD v2.0, 208 hospitals, full-table distinct"
+}

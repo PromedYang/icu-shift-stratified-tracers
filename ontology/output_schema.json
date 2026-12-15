@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "eICU drug vocabulary alignment record",
+  "type": "object",
+  "required": [
+    "row_id",
+    "source_table",
+    "drugname_raw",
+    "concept_code",
+    "confidence",
+    "is_iv",
+    "ambiguous"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "row_id": {
+      "type": "integer",
+      "description": "必须与输入 CSV 的 row_id 完全一致，不得重编号"
+    },
+    "source_table": {
+      "type": "string",
+      "enum": ["medication", "infusiondrug"]
+    },
+    "drugname_raw": {
+      "type": "string",
+      "description": "逐字复制输入值，禁止改写、大小写归一化或翻译"
+    },
+    "dosage_raw": {
+      "type": ["string", "null"],
+      "description": "逐字复制；输入为空则填 null"
+    },
+    "route_raw": {
+      "type": ["string", "null"],
+      "description": "逐字复制；输入为空则填 null"
+    },
+    "concept_code": {
+      "type": "string",
+      "enum": [
+        "CALCIUM_CHLORIDE",
+        "CALCIUM_GLUCONATE",
+        "CALCIUM_ORAL",
+        "INSULIN_REGULAR",
+        "INSULIN_ANALOG",
+        "INSULIN_OTHER",
+        "DEXTROSE_D50",
+        "DEXTROSE_D25",
+        "DEXTROSE_D10",
+        "DEXTROSE_OTHER",
+        "ALBUTEROL",
+        "K_BINDER_SPS",
+        "K_BINDER_PATIROMER",
+        "K_BINDER_SZS",
+        "BICARBONATE",
+        "NOT_TARGET",
+        "UNCERTAIN"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "0-1。低于 0.6 必须同时置 ambiguous=true"
+    },
+    "is_iv": {
+      "type": ["boolean", "null"],
+      "description": "是否静脉给药；无法判定填 null"
+    },
+    "ambiguous": {
+      "type": "boolean",
+      "description": "是否需要人工复核"
+    },
+    "alternative_codes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "次优候选概念，可为空数组"
+    },
+    "normalization_note": {
+      "type": "string",
+      "description": "判定依据，一句话，引用原始字符串中的关键片段"
+    }
+  }
+}

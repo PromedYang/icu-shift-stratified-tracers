@@ -1,0 +1,18 @@
+﻿concept_code,concept_label_en,concept_label_zh,definition,typical_routes,notes
+CALCIUM_CHLORIDE,Calcium chloride,氯化钙,"Injectable calcium chloride, any concentration",IV,"Used for hyperkalemia membrane stabilization"
+CALCIUM_GLUCONATE,Calcium gluconate,葡萄糖酸钙,"Injectable calcium gluconate, any concentration",IV,"Slower onset than chloride; same indication class"
+CALCIUM_ORAL,Oral calcium supplement,口服钙剂,"Oral calcium carbonate/citrate/acetate products",PO,NOT a hyperkalemia rescue therapy; separate from IV calcium
+INSULIN_REGULAR,Regular insulin,常规胰岛素,"Human regular insulin (including sliding-scale orders written as insulin regular)",IV;SC,"Exclude insulin analogs if explicitly named (glargine/lispro/aspart/detemir/degludec)"
+INSULIN_ANALOG,Insulin analog,胰岛素类似物,"Named long- or rapid-acting analogs",SC;IV,"Flag separately: not equivalent to regular insulin in IV protocols"
+INSULIN_OTHER,Insulin unspecified,未指明类型胰岛素,"String says insulin but type cannot be determined",IV;SC,Flag ambiguous=true
+DEXTROSE_D50,Dextrose 50%,50%葡萄糖,"Hypertonic dextrose 50% bolus",IV,Common partner of insulin in hyperkalemia treatment
+DEXTROSE_D25,Dextrose 25%,25%葡萄糖,Hypertonic dextrose 25%,IV,
+DEXTROSE_D10,Dextrose 10%,10%葡萄糖,"Dextrose 10% infusion or drip",IV,Typically continuous infusion rather than bolus
+DEXTROSE_OTHER,Other dextrose concentration,其他浓度葡萄糖,"Dextrose 5%/other maintenance concentrations",IV,"Maintenance fluid, usually NOT a treatment event; flag for exclusion"
+ALBUTEROL,Albuterol / salbutamol,沙丁胺醇,"Inhaled beta-2 agonist, any formulation",INH;NEB,Adjuvant therapy for hyperkalemia
+K_BINDER_SPS,Sodium polystyrene sulfonate,聚苯乙烯磺酸钠,"SPS / Kayexalate / Resonium, oral or rectal",PO;PR,"Potassium binder; route matters for effect timing"
+K_BINDER_PATIROMER,Patriomer,帕替罗姆,"Patriomer sorbitex",PO,
+K_BINDER_SZS,Sodium zirconium cyclosilicate,环硅酸锆钠,"SZC / Lokelma",PO,
+BICARBONATE,Sodium bicarbonate,碳酸氢钠,"IV or oral sodium bicarbonate",IV;PO,"Route and indication vary widely; flag ambiguous when unclear"
+NOT_TARGET,Matched pattern but not a target,命中关键词但非目标药,"String matched the extraction regex but is clinically unrelated (e.g. calcium-containing TPN, dextrose in a vitamin bag)",,Do NOT drop silently: record reason in normalization_note
+UNCERTAIN,Uncertain,无法判定,"Insufficient information to assign a concept",,Requires manual review
